@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Library Manager</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <section class="hero-shell">
+      <div class="topbar">
+        <div class="brand">Book Library Manager</div>
+
+        <div class="nav-links">
+          <button class="nav-link active" type="button" onclick="goHome()">Home</button>
+          <button class="nav-link" type="button" onclick="focusSearch()">Search</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="primary-btn" type="button" onclick="showForm()">Add Book</button>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <span class="hero-tag">Start building your reading collection</span>
+
+          <h1>Where every book becomes your personal adventure</h1>
+
+          <p class="hero-text">
+            Manage your collection through a clean and modern dashboard.
+            Search books instantly, explore featured titles, and maintain your
+            library with full create, update, and delete functionality.
+          </p>
+
+          <div class="hero-controls">
+            <div class="search-inline">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search books by title..."
+                oninput="searchBooks()"
+              />
+            </div>
+
+            <button class="outline-btn" type="button" onclick="scrollToCollection()">
+              Browse Collection
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <span class="mini-label">Total Books</span>
+              <span class="mini-value" id="totalBooks">0</span>
+            </div>
+
+            <div class="mini-stat">
+              <span class="mini-label">Average Rating</span>
+              <span class="mini-value">
+                <span id="avgRating">0.0</span>/5
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <img
+            class="hero-image"
+            src="library.png"
+            alt="Book Library Illustration"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="section-header">
+        <div>
+          <h2>Featured Book</h2>
+          <p>Highlighted book from your collection</p>
+        </div>
+      </div>
+
+      <div id="featuredContainer">
+        <div class="loading-state">Loading featured book...</div>
+      </div>
+    </section>
+
+    <section class="form-section" id="bookForm">
+      <div class="section-header">
+        <h2 id="formTitle">Add New Book</h2>
+      </div>
+
+      <form id="addBookForm" class="book-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="author">Author *</label>
+            <input type="text" id="author" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating">
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3" selected>3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" />
+          </div>
+
+          <div class="form-group">
+            <label for="year_published">Year Published</label>
+            <input type="number" id="year_published" min="0" placeholder="e.g. 2024" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="description">Description</label>
+            <textarea id="description"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Save</button>
+          <button type="button" class="secondary-btn" onclick="hideForm()">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="collection-section" id="collectionSection">
+      <div class="section-header">
+        <div>
+          <h2>My Collection</h2>
+          <p>Browse, edit, and manage all books in your library</p>
+        </div>
+      </div>
+
+      <div id="booksContainer" class="books-grid">
+        <div class="loading-state">Loading books...</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
